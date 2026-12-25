@@ -15,7 +15,7 @@
         <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <img src="{{ asset('images/poliban-logo.jpg') }}" alt="Logo Politeknik Negeri Banjarmasin" class="w-10 h-10 rounded-full object-contain bg-surface-glass p-0.5 shadow-sm">
             <span class="flex flex-col">
-                <span class="font-headline text-title-md text-primary leading-tight">Poliban</span>
+                <span class="font-headline text-title-md text-primary leading-tight">Poli Teknik Negeri Banjarmasin</span>
                 <span class="font-label text-label-sm text-on-surface-variant">Portal Terpadu</span>
             </span>
         </a>
