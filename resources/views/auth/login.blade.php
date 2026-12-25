@@ -7,7 +7,7 @@
         <div class="flex items-center justify-center gap-gutter-sm">
             <img src="{{ asset('images/poliban-logo.jpg') }}" alt="Logo Politeknik Negeri Banjarmasin" class="w-12 h-12 rounded-full object-contain bg-surface-glass p-0.5 shadow-sm border border-surface-glass">
             <div class="flex flex-col">
-                <span class="font-headline text-title-lg text-primary leading-tight">Poliban</span>
+                <span class="font-headline text-title-lg text-primary leading-tight">Politenkin Negeri Banjarmasin</span>
                 <span class="font-label text-label-md text-on-surface-variant">Portal Admin Terpadu</span>
             </div>
         </div>
