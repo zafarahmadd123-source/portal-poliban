@@ -3,17 +3,16 @@
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\PublicSite\Concerns\ProvidesPortalSampleData;
+use App\Support\PortalPresenter;
+use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    use ProvidesPortalSampleData;
-
-    public function index()
+    public function index(): View
     {
         return view('public.profile', [
-            'profile' => $this->profileData(),
-            'stats' => $this->institutionStats(),
+            'profile' => PortalPresenter::profile(),
+            'stats' => PortalPresenter::stats(),
         ]);
     }
 }

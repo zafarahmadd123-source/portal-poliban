@@ -1,12 +1,9 @@
 @php
-    $systemLinks = [
-        ['label' => 'SIAKAD Poliban', 'url' => 'https://example.test/siakad', 'icon' => 'menu_book'],
-        ['label' => 'E-Learning LMS', 'url' => 'https://example.test/lms', 'icon' => 'laptop_chromebook'],
-        ['label' => 'Portal SSO', 'url' => 'https://example.test/sso', 'icon' => 'login'],
-        ['label' => 'Perpustakaan Digital', 'url' => 'https://example.test/perpustakaan', 'icon' => 'local_library'],
-        ['label' => 'PMB Poliban', 'url' => 'https://example.test/pmb', 'icon' => 'school'],
-        ['label' => 'Email Kampus', 'url' => 'https://example.test/email', 'icon' => 'mail'],
-    ];
+    $systemLinks = \App\Models\SiteLink::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('label')
+        ->get();
 
     $navLinks = [
         ['label' => 'Profil Institusi', 'route' => 'profile'],
@@ -55,11 +52,11 @@
             <h2 class="font-headline text-title-lg text-primary">Tautan Sistem Informasi</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                 @foreach ($systemLinks as $link)
-                    <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-surface-glass/70 backdrop-blur-xl border border-surface-glass shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-transform duration-150">
+                    <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-surface-glass/70 backdrop-blur-xl border border-surface-glass shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-transform duration-150">
                         <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $link['icon'] }}</span>
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $link->icon ?: 'link' }}</span>
                         </span>
-                        <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors duration-150">{{ $link['label'] }}</span>
+                        <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors duration-150">{{ $link->label }}</span>
                     </a>
                 @endforeach
             </div>

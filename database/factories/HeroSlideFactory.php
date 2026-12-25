@@ -16,6 +16,7 @@ class HeroSlideFactory extends Factory
     public function definition(): array
     {
         return [
+            'badge' => 'Kampus Vokasi Unggulan',
             'title' => fake()->sentence(7),
             'subtitle' => fake()->paragraphs(1, true),
             'image' => 'images/hero_kampus_poliban.jpg',

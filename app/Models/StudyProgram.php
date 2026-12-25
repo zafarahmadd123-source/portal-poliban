@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'slug', 'degree', 'department', 'accreditation', 'duration', 'credits', 'description', 'image', 'is_active'])]
+#[Fillable(['name', 'slug', 'degree', 'department', 'accreditation', 'duration', 'credits', 'summary', 'description', 'image', 'icon', 'icon_tone', 'courses', 'careers', 'is_active'])]
 class StudyProgram extends Model
 {
     /** @use HasFactory<StudyProgramFactory> */
@@ -20,6 +20,8 @@ class StudyProgram extends Model
     {
         return [
             'is_active' => 'boolean',
+            'courses' => 'array',
+            'careers' => 'array',
         ];
     }
 }

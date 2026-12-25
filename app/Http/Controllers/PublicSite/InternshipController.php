@@ -3,14 +3,15 @@
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\PublicSite\Concerns\ProvidesPortalSampleData;
+use App\Models\Internship;
+use App\Models\Partner;
+use App\Support\PortalPresenter;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class InternshipController extends Controller
 {
-    use ProvidesPortalSampleData;
-
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $statusOptions = [
             'aktif' => 'Aktif',
@@ -24,18 +25,27 @@ class InternshipController extends Controller
         }
 
         $partnerSlug = trim((string) $request->query('partner', ''));
-        $all = collect($this->internships());
-        $partners = collect($this->partners())
+
+        $partners = Partner::query()
             ->where('is_active', true)
-            ->sortBy('name')
+            ->orderBy('name')
+            ->get()
+            ->map(fn (Partner $partner) => PortalPresenter::partner($partner))
+            ->values();
+
+        $all = Internship::query()
+            ->with('partner')
+            ->whereHas('partner', fn ($query) => $query->where('is_active', true))
+            ->orderBy('deadline')
+            ->get()
+            ->map(fn (Internship $internship) => PortalPresenter::internship($internship))
             ->values();
 
         $internships = $all
             ->when($status !== 'semua', fn ($items) => $items->where('status', $status))
             ->when($partnerSlug !== '', fn ($items) => $items->filter(
-                fn (array $item) => $item['partner'] !== null && $item['partner']['slug'] === $partnerSlug
+                fn (array $item) => ($item['partner']['slug'] ?? null) === $partnerSlug
             ))
-            ->sortBy('deadline_iso')
             ->values();
 
         return view('public.internships.index', [
@@ -51,22 +61,26 @@ class InternshipController extends Controller
         ]);
     }
 
-    public function show(string $slug)
+    public function show(string $slug): View
     {
-        $all = collect($this->internships());
-        $internship = $all->firstWhere('slug', $slug);
+        $internshipModel = Internship::query()
+            ->with('partner')
+            ->whereHas('partner', fn ($query) => $query->where('is_active', true))
+            ->where('slug', $slug)
+            ->firstOrFail();
 
-        abort_if($internship === null, 404);
-
-        $related = $all
-            ->where('slug', '!=', $slug)
+        $related = Internship::query()
+            ->with('partner')
+            ->whereHas('partner', fn ($query) => $query->where('is_active', true))
             ->where('status', 'aktif')
-            ->sortBy('deadline_iso')
+            ->where('slug', '!=', $slug)
+            ->orderBy('deadline')
             ->take(3)
-            ->values();
+            ->get()
+            ->map(fn (Internship $internship) => PortalPresenter::internship($internship));
 
         return view('public.internships.show', [
-            'internship' => $internship,
+            'internship' => PortalPresenter::internship($internshipModel),
             'related' => $related,
         ]);
     }

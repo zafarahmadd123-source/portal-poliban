@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'subtitle', 'image', 'cta_label', 'cta_url', 'secondary_cta_label', 'secondary_cta_url', 'sort_order', 'is_active'])]
+#[Fillable(['badge', 'title', 'subtitle', 'image', 'cta_label', 'cta_url', 'secondary_cta_label', 'secondary_cta_url', 'sort_order', 'is_active'])]
 class HeroSlide extends Model
 {
     /** @use HasFactory<HeroSlideFactory> */

@@ -19,7 +19,7 @@
             ['label' => 'Hero Slider', 'route' => 'admin.hero-slides.index', 'icon' => 'view_carousel', 'description' => 'Kelola slide beranda.'],
             ['label' => 'Testimoni', 'route' => 'admin.testimonials.index', 'icon' => 'format_quote', 'description' => 'Kelola testimoni alumni.'],
             ['label' => 'Tautan Sistem', 'route' => 'admin.site-links.index', 'icon' => 'link', 'description' => 'Kelola tautan sistem informasi.'],
-            ['label' => 'Halaman', 'route' => 'admin.pages.index', 'icon' => 'description', 'description' => 'Kelola halaman statis institusi.'],
+            ['label' => 'Visi & Misi', 'route' => 'admin.vision-mission.edit', 'icon' => 'flag', 'description' => 'Kelola visi, misi, dan gambaran umum institusi.'],
         ];
     @endphp
 

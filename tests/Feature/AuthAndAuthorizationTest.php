@@ -96,7 +96,8 @@ class AuthAndAuthorizationTest extends TestCase
             '/admin/hero-slider',
             '/admin/testimoni',
             '/admin/tautan-sistem',
-            '/admin/halaman',
+            '/admin/sambutan-pimpinan',
+            '/admin/visi-misi',
         ];
 
         foreach ($paths as $path) {
@@ -126,7 +127,8 @@ class AuthAndAuthorizationTest extends TestCase
             '/admin/hero-slider',
             '/admin/testimoni',
             '/admin/tautan-sistem',
-            '/admin/halaman',
+            '/admin/sambutan-pimpinan',
+            '/admin/visi-misi',
         ] as $path) {
             $this->get($path)->assertForbidden();
         }

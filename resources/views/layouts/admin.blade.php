@@ -1,20 +1,21 @@
 @php
     $sharedLinks = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'icon' => 'dashboard', 'active' => 'admin.dashboard'],
-        ['label' => 'Berita & Pengumuman', 'route' => 'admin.posts.index', 'icon' => 'newspaper', 'active' => 'admin.posts.*'],
+        ['label' => 'Berita', 'route' => 'admin.posts.index', 'icon' => 'newspaper', 'active' => 'admin.posts.*'],
         ['label' => 'Pengumuman', 'route' => 'admin.announcements.index', 'icon' => 'campaign', 'active' => 'admin.announcements.*'],
         ['label' => 'Mitra Industri', 'route' => 'admin.partners.index', 'icon' => 'factory', 'active' => 'admin.partners.*'],
         ['label' => 'Lowongan Magang', 'route' => 'admin.internships.index', 'icon' => 'work', 'active' => 'admin.internships.*'],
     ];
 
     $adminLinks = [
-        ['label' => 'Pengguna', 'route' => 'admin.users.index', 'icon' => 'group', 'active' => 'admin.users.*'],
+        ['label' => 'Hero Slider', 'route' => 'admin.hero-slides.index', 'icon' => 'view_carousel', 'active' => 'admin.hero-slides.*'],
+        ['label' => 'Sambutan Pimpinan', 'route' => 'admin.greeting.edit', 'icon' => 'record_voice_over', 'active' => 'admin.greeting.*'],
+        ['label' => 'Visi & Misi', 'route' => 'admin.vision-mission.edit', 'icon' => 'flag', 'active' => 'admin.vision-mission.*'],
         ['label' => 'Program Studi', 'route' => 'admin.study-programs.index', 'icon' => 'school', 'active' => 'admin.study-programs.*'],
         ['label' => 'Fasilitas', 'route' => 'admin.facilities.index', 'icon' => 'apartment', 'active' => 'admin.facilities.*'],
-        ['label' => 'Hero Slider', 'route' => 'admin.hero-slides.index', 'icon' => 'view_carousel', 'active' => 'admin.hero-slides.*'],
         ['label' => 'Testimoni', 'route' => 'admin.testimonials.index', 'icon' => 'format_quote', 'active' => 'admin.testimonials.*'],
         ['label' => 'Tautan Sistem', 'route' => 'admin.site-links.index', 'icon' => 'link', 'active' => 'admin.site-links.*'],
-        ['label' => 'Halaman', 'route' => 'admin.pages.index', 'icon' => 'description', 'active' => 'admin.pages.*'],
+        ['label' => 'Pengguna', 'route' => 'admin.users.index', 'icon' => 'group', 'active' => 'admin.users.*'],
     ];
 @endphp
 
@@ -67,8 +68,19 @@
                 @endforeach
 
                 @if (auth()->user()->isAdmin())
+                    <p class="px-gutter-md pt-gutter-md pb-gutter-xs font-label text-label-sm text-outline uppercase tracking-wide">Konten Institusi</p>
+                    @foreach (array_slice($adminLinks, 0, 7) as $link)
+                        @php $isActive = request()->routeIs($link['active']); @endphp
+                        <a href="{{ route($link['route']) }}"
+                           @if ($isActive) aria-current="page" @endif
+                           class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full font-label text-label-lg transition-colors duration-150 {{ $isActive ? 'bg-primary text-on-primary shadow-sm' : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-low' }}">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $link['icon'] }}</span>
+                            {{ $link['label'] }}
+                        </a>
+                    @endforeach
+
                     <p class="px-gutter-md pt-gutter-md pb-gutter-xs font-label text-label-sm text-outline uppercase tracking-wide">Administrasi</p>
-                    @foreach ($adminLinks as $link)
+                    @foreach (array_slice($adminLinks, 7) as $link)
                         @php $isActive = request()->routeIs($link['active']); @endphp
                         <a href="{{ route($link['route']) }}"
                            @if ($isActive) aria-current="page" @endif
@@ -118,6 +130,20 @@
             </header>
 
             <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+                @if (session('status'))
+                    <div role="status" class="p-gutter-md rounded-lg bg-success/10 border border-success/20 text-success font-body text-body-md flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div role="alert" class="p-gutter-md rounded-lg bg-error/10 border border-error/30 text-error font-body text-body-md flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 @yield('content')
             </main>
         </div>

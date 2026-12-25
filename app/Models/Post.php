@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['author_id', 'title', 'slug', 'category', 'excerpt', 'content', 'image', 'published_at'])]
+#[Fillable(['author_id', 'title', 'slug', 'type', 'category', 'excerpt', 'content', 'image', 'published_at'])]
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */

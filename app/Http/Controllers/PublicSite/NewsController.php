@@ -3,70 +3,63 @@
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\PublicSite\Concerns\ProvidesPortalSampleData;
+use App\Models\Post;
+use App\Support\PortalPresenter;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\View\View;
 
 class NewsController extends Controller
 {
-    use ProvidesPortalSampleData;
-
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
-        $items = collect($this->newsItems());
+
+        $query = Post::query()
+            ->published()
+            ->with('author')
+            ->latest('published_at')
+            ->latest('id');
 
         if ($search !== '') {
-            $needle = mb_strtolower($search);
-
-            $items = $items->filter(function (array $post) use ($needle) {
-                $haystack = mb_strtolower(implode(' ', [
-                    $post['title'],
-                    $post['category'],
-                    $post['excerpt'],
-                    $post['author'],
-                    implode(' ', $post['content']),
-                ]));
-
-                return str_contains($haystack, $needle);
-            })->values();
+            $query->where(function ($query) use ($search) {
+                $query->whereLike('title', "%{$search}%")
+                    ->orWhereLike('category', "%{$search}%")
+                    ->orWhereLike('excerpt', "%{$search}%")
+                    ->orWhereLike('content', "%{$search}%")
+                    ->orWhereHas('author', fn ($authorQuery) => $authorQuery->whereLike('name', "%{$search}%"));
+            });
         }
 
-        $perPage = 6;
-        $page = max(1, (int) $request->query('page', 1));
-
-        $posts = new LengthAwarePaginator(
-            $items->forPage($page, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $page,
-            [
-                'path' => $request->url(),
-                'query' => $request->query(),
-            ]
-        );
+        $posts = $query->paginate(6)->withQueryString();
+        $posts->through(fn (Post $post) => PortalPresenter::post($post));
 
         return view('public.news.index', [
             'posts' => $posts,
             'search' => $search,
-            'total' => $items->count(),
+            'total' => $posts->total(),
         ]);
     }
 
-    public function show(string $slug)
+    public function show(string $slug): View
     {
-        $news = collect($this->newsItems());
-        $post = $news->firstWhere('slug', $slug);
+        $post = Post::query()
+            ->published()
+            ->with('author')
+            ->where('slug', $slug)
+            ->firstOrFail();
 
-        abort_if($post === null, 404);
-
-        $related = $news
+        $related = Post::query()
+            ->published()
+            ->with('author')
             ->where('slug', '!=', $slug)
+            ->latest('published_at')
+            ->latest('id')
             ->take(3)
-            ->values();
+            ->get()
+            ->map(fn (Post $relatedPost) => PortalPresenter::post($relatedPost));
 
         return view('public.news.show', [
-            'post' => $post,
+            'post' => PortalPresenter::post($post),
             'related' => $related,
         ]);
     }

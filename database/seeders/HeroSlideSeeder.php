@@ -11,6 +11,7 @@ class HeroSlideSeeder extends Seeder
     {
         $slides = [
             [
+                'badge' => 'Kampus Vokasi Unggulan Kalimantan Selatan',
                 'title' => 'Pendidikan Vokasi Unggul, Siap Kerja & Berdaya Saing Industri',
                 'subtitle' => 'Politeknik Negeri Banjarmasin mencetak tenaga profesional terapan melalui kurikulum berbasis proyek industri dan sertifikasi kompetensi nasional.',
                 'image' => 'images/hero_kampus_poliban.jpg',
@@ -21,6 +22,7 @@ class HeroSlideSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
+                'badge' => 'Teaching Factory & Laboratorium Terapan',
                 'title' => 'Belajar Langsung di Lingkungan Industri',
                 'subtitle' => 'Lebih dari 65% kurikulum vokasi ditempuh melalui praktik laboratorium, bengkel kerja, dan proyek nyata bersama mitra industri.',
                 'image' => 'images/lab_vokasi_industri.jpg',
@@ -31,6 +33,7 @@ class HeroSlideSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
+                'badge' => 'Sinergi Industri & Sertifikasi Kompetensi',
                 'title' => 'Kolaborasi Riset Terapan dan Magang Bersertifikat',
                 'subtitle' => 'Melalui LSP P1 Poliban dan kemitraan industri, mahasiswa memperoleh pengalaman kerja sekaligus pengakuan kompetensi.',
                 'image' => 'images/hero_kampus_poliban.jpg',

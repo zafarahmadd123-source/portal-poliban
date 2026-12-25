@@ -3,15 +3,20 @@
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\PublicSite\Concerns\ProvidesPortalSampleData;
+use App\Models\StudyProgram;
+use App\Support\PortalPresenter;
+use Illuminate\View\View;
 
 class StudyProgramController extends Controller
 {
-    use ProvidesPortalSampleData;
-
-    public function index()
+    public function index(): View
     {
-        $programs = collect($this->studyPrograms());
+        $programs = StudyProgram::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get()
+            ->map(fn (StudyProgram $program) => PortalPresenter::studyProgram($program))
+            ->values();
 
         return view('public.study-programs.index', [
             'programs' => $programs,
@@ -19,19 +24,23 @@ class StudyProgramController extends Controller
         ]);
     }
 
-    public function show(string $slug)
+    public function show(string $slug): View
     {
-        $program = collect($this->studyPrograms())->firstWhere('slug', $slug);
+        $programModel = StudyProgram::query()
+            ->where('is_active', true)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
-        abort_if($program === null, 404);
-
-        $related = collect($this->studyPrograms())
+        $related = StudyProgram::query()
+            ->where('is_active', true)
             ->where('slug', '!=', $slug)
+            ->orderBy('name')
             ->take(3)
-            ->values();
+            ->get()
+            ->map(fn (StudyProgram $program) => PortalPresenter::studyProgram($program));
 
         return view('public.study-programs.show', [
-            'program' => $program,
+            'program' => PortalPresenter::studyProgram($programModel),
             'related' => $related,
         ]);
     }

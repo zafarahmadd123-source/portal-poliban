@@ -24,6 +24,7 @@ class PostFactory extends Factory
             'title' => rtrim($title, '.'),
             'slug' => Str::slug($title).'-'.Str::lower(Str::random(5)),
             'category' => fake()->randomElement(['Akademik', 'Kemahasiswaan', 'Pengumuman', 'Kerja Sama', 'Prestasi']),
+            'type' => 'berita',
             'excerpt' => fake()->sentence(16),
             'content' => fake()->paragraphs(3, true),
             'image' => null,
