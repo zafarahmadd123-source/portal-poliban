@@ -49,7 +49,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-gutter-sm">
                     <img src="{{ asset('images/poliban-logo.jpg') }}" alt="Logo Politeknik Negeri Banjarmasin" class="w-10 h-10 rounded-full object-contain bg-surface-glass p-0.5 shadow-sm border border-surface-glass">
                     <span class="flex flex-col">
-                        <span class="font-headline text-title-md text-primary leading-tight">Poli Teknik Negeri Banjarmasin Admin</span>
+                        <span class="font-headline text-title-md text-primary leading-tight">Politeknik Negeri Banjarmasin Admin</span>
                         <span class="font-label text-label-sm text-on-surface-variant">Portal Terpadu</span>
                     </span>
                 </a>
