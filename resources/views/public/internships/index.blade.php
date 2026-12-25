@@ -79,7 +79,7 @@
                 </a>
             </div>
         @else
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" data-scroll-group>
                 @foreach ($internships as $internship)
                     <x-public.internship-card :internship="$internship" />
                 @endforeach

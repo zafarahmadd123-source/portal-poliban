@@ -103,7 +103,7 @@
                 eyebrow="Program Lainnya"
                 title="Jelajahi Program Studi Serupa"
             />
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" data-scroll-group>
                 @foreach ($related as $item)
                     <x-public.program-card :program="$item" />
                 @endforeach

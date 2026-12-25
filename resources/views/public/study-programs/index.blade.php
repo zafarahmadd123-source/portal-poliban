@@ -25,9 +25,29 @@
             @endforeach
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            @foreach ($programs as $program)
-                <x-public.program-card :program="$program" />
+        @php
+            $programGroups = $programs->groupBy('department');
+        @endphp
+
+        <div class="flex flex-col gap-gutter-lg">
+            @foreach ($programGroups as $department => $programsInDepartment)
+                <div class="liquid-glass p-4 sm:p-gutter-lg flex flex-col gap-4" data-scroll-group>
+                    <header class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="font-label text-label-sm uppercase tracking-wide text-secondary">{{ $programsInDepartment->count() }} Program Studi</p>
+                            <h2 class="font-headline text-title-lg text-primary">{{ $department }}</h2>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+                        </span>
+                    </header>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
+                        @foreach ($programsInDepartment as $program)
+                            <x-public.program-card :program="$program" />
+                        @endforeach
+                    </div>
+                </div>
             @endforeach
         </div>
     </section>

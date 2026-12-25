@@ -4,7 +4,19 @@
 @section('meta_description', 'Portal resmi Politeknik Negeri Banjarmasin: program studi vokasi, fasilitas, berita kampus, mitra industri, dan lowongan magang aktif.')
 
 @section('content')
-    <x-public.hero-slider :slides="$heroSlides" :stats="$stats" />
+    @php
+        $heroMetrics = [
+            ['icon' => 'school', 'value' => $totalProgramCount, 'label' => 'Jumlah Prodi', 'url' => route('study-programs.index')],
+            ['icon' => 'factory', 'value' => $activePartnerCount, 'label' => 'Mitra Industri', 'url' => route('partners.index')],
+            ['icon' => 'work', 'value' => $activeInternshipCount, 'label' => 'Lowongan Magang Aktif', 'url' => route('internships.index')],
+            ['icon' => 'bolt', 'value' => 'Akses Cepat', 'label' => 'Layanan Cepat', 'url' => route('profile')],
+        ];
+        $programGroups = collect($studyPrograms)->groupBy('department');
+        $featuredNews = collect($news)->first();
+        $otherNews = collect($news)->slice(1)->values();
+    @endphp
+
+    <x-public.hero-slider :slides="$heroSlides" :metrics="$heroMetrics" />
 
     <section id="program-studi" class="flex flex-col gap-gutter-lg">
         <x-public.section-heading
@@ -20,20 +32,36 @@
             </x-slot:action>
         </x-public.section-heading>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            @foreach ($studyPrograms as $program)
-                <x-public.program-card :program="$program" />
+        <div class="flex flex-col gap-gutter-lg">
+            @foreach ($programGroups as $department => $programsInDepartment)
+                <div class="liquid-glass p-4 sm:p-gutter-lg flex flex-col gap-4" data-scroll-group>
+                    <header class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="font-label text-label-sm uppercase tracking-wide text-secondary">{{ $programsInDepartment->count() }} Program Studi</p>
+                            <h3 class="font-headline text-title-lg text-primary">{{ $department }}</h3>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+                        </span>
+                    </header>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch">
+                        @foreach ($programsInDepartment as $program)
+                            <x-public.program-card :program="$program" />
+                        @endforeach
+                    </div>
+                </div>
             @endforeach
         </div>
     </section>
 
-    <section class="p-gutter-xl rounded-xl bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div class="lg:col-span-4 flex flex-col items-center text-center gap-gutter-md">
+    <section class="liquid-glass p-gutter-lg sm:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center" data-scroll-group>
+        <div class="lg:col-span-4 flex flex-col items-center gap-4" data-scroll-item>
             @if ($greeting['image'])
                 <img
                     src="{{ $greeting['image'] }}"
                     alt="{{ $greeting['image_alt'] }}"
-                    class="w-44 sm:w-56 aspect-[4/5] object-cover object-top rounded-2xl border-4 border-surface-glass shadow-lg bg-surface-container-low"
+                    class="w-full max-w-[220px] aspect-[4/5] object-cover object-top rounded-2xl border border-white/60 shadow-lg bg-surface-container-low"
                     loading="lazy"
                 >
             @else
@@ -41,12 +69,22 @@
                     <span class="material-symbols-outlined text-display-md" aria-hidden="true">account_balance</span>
                 </div>
             @endif
-            <div>
-                <p class="font-headline text-title-lg text-primary">{{ $greeting['institution'] }}</p>
-                <p class="mt-0.5 font-label text-label-md text-on-surface-variant">{{ $greeting['signature'] }}</p>
+
+            <div class="w-full max-w-xs rounded-2xl border border-white/50 bg-white/45 p-4 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="font-label text-label-lg text-primary">Joni Riadi, SST., MT</p>
+                        <p class="mt-0.5 font-label text-label-sm text-on-surface-variant">{{ $greeting['signature'] }}</p>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md" data-scroll-item>
+            <p class="font-label text-label-sm uppercase tracking-wide text-secondary">{{ $greeting['institution'] }}</p>
             <x-public.section-heading :eyebrow="$greeting['eyebrow']" :title="$greeting['title']" />
             @foreach ($greeting['paragraphs'] as $paragraph)
                 <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $paragraph }}</p>
@@ -69,11 +107,44 @@
             </x-slot:action>
         </x-public.section-heading>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            @foreach ($news as $post)
-                <x-public.news-card :post="$post" />
-            @endforeach
-        </div>
+        @if ($featuredNews)
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch" data-scroll-group>
+                <article data-scroll-item class="lg:col-span-7 liquid-glass overflow-hidden flex flex-col">
+                    @if ($featuredNews['image'])
+                        <img src="{{ $featuredNews['image'] }}" alt="{{ $featuredNews['image_alt'] }}" class="w-full h-64 object-cover">
+                    @endif
+                    <div class="p-gutter-lg flex flex-col gap-3 flex-1">
+                        <div class="flex flex-wrap items-center gap-gutter-sm font-label text-label-md text-on-surface-variant">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container">{{ $featuredNews['category'] }}</span>
+                            <span>{{ $featuredNews['published_at'] }}</span>
+                        </div>
+                        <h3 class="font-headline text-headline-md text-primary">
+                            <a href="{{ route('news.show', $featuredNews['slug']) }}" class="hover:underline decoration-secondary decoration-2 underline-offset-4">
+                                {{ $featuredNews['title'] }}
+                            </a>
+                        </h3>
+                        <p class="font-body text-body-md text-on-surface-variant">{{ $featuredNews['excerpt'] }}</p>
+                        <footer class="mt-auto pt-3 border-t border-white/50 flex items-center justify-between gap-3">
+                            <span class="font-label text-label-md text-on-surface-variant">{{ $featuredNews['author'] }}</span>
+                            <a href="{{ route('news.show', $featuredNews['slug']) }}" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:gap-2 transition-all duration-150">
+                                Baca selengkapnya
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </footer>
+                    </div>
+                </article>
+
+                <div class="lg:col-span-5 flex flex-col gap-3">
+                    @foreach ($otherNews as $post)
+                        <a data-scroll-item href="{{ route('news.show', $post['slug']) }}" class="rounded-2xl border border-white/50 bg-white/45 p-4 shadow-sm hover:bg-white/70 transition-colors duration-150 flex flex-col gap-2">
+                            <span class="font-label text-label-sm text-secondary">{{ $post['category'] }} • {{ $post['published_at'] }}</span>
+                            <span class="font-headline text-title-md text-primary">{{ $post['title'] }}</span>
+                            <span class="font-body text-body-md text-on-surface-variant line-clamp-2">{{ $post['excerpt'] }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </section>
 
     <section class="flex flex-col gap-gutter-lg">
@@ -126,7 +197,7 @@
             description="Koneksi nyata antara mahasiswa dan dunia kerja melalui jaringan mitra industri serta katalog lowongan magang bersertifikat."
         />
 
-        <div class="p-gutter-xl rounded-xl bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="liquid-glass p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div class="lg:col-span-6 overflow-hidden rounded-lg">
                 <img src="{{ asset('images/lab_vokasi_industri.jpg') }}" alt="Mahasiswa Poliban praktik di laboratorium industri" class="w-full h-72 object-cover rounded-lg">
             </div>
@@ -139,11 +210,11 @@
                     Melalui LSP P1 Poliban dan program magang industri bersertifikat, mahasiswa dibekali pengalaman langsung di perusahaan energi, pertambangan, perbankan, dan teknologi informasi di Kalimantan maupun nasional.
                 </p>
                 <div class="grid grid-cols-2 gap-gutter-md">
-                    <div class="p-gutter-md rounded-md bg-surface-glass/80 border border-surface-glass">
+                    <div class="rounded-2xl border border-white/50 bg-white/45 p-4 shadow-sm">
                         <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $activePartnerCount }}</p>
                         <p class="font-label text-label-md text-on-surface-variant">Mitra industri aktif</p>
                     </div>
-                    <div class="p-gutter-md rounded-md bg-surface-glass/80 border border-surface-glass">
+                    <div class="rounded-2xl border border-white/50 bg-white/45 p-4 shadow-sm">
                         <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $activeInternshipCount }}</p>
                         <p class="font-label text-label-md text-on-surface-variant">Lowongan magang aktif</p>
                     </div>
@@ -183,7 +254,7 @@
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
-                <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md" data-scroll-group>
                     @foreach ($internships as $internship)
                         <x-public.internship-card :internship="$internship" />
                     @endforeach
