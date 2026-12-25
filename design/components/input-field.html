@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Portal Poliban — Sistem Desain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto bg-gradient-to-br from-canvas-start to-canvas-end text-on-surface font-body min-h-screen">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-primary mb-gutter-sm">Input Field</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Kolom isian formulir bergaya kaca buram dengan kontras tinggi untuk autentikasi SSO dan pencarian layanan.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">text</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Input teks standar untuk NIM, NIP, atau kata sandi pada panel login SSO.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">NIM / NIP / Email Institusi</span>
+        <input
+          type="text"
+          placeholder="Contoh: C030324001 atau nama@poliban.ac.id"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full px-gutter-md py-3 rounded-md bg-surface-glass/80 backdrop-blur-md border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+        >
+        <span id="input-field-text-1-hint" data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Gunakan akun SSO terpadu Politeknik Negeri Banjarmasin</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">with-icon</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Input dengan ikon pengarah di sisi kiri untuk pencarian cepat atau kolom autentikasi.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Poliban</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="absolute left-3.5 text-outline flex items-center">
+            <span class="material-symbols-outlined text-title-lg">mail</span>
+          </span>
+          <input
+            type="email"
+            placeholder="mahasiswa@poliban.ac.id"
+            inputmode="email"
+            class="w-full pl-11 pr-gutter-md py-3 rounded-md bg-surface-glass/80 backdrop-blur-md border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          >
+        </div>
+        <span id="input-field-icon-1-hint" data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Masukkan alamat surel resmi kampus</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

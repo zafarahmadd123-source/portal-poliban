@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Portal Poliban — Sistem Desain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto bg-gradient-to-br from-canvas-start to-canvas-end text-on-surface font-body min-h-screen">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-primary mb-gutter-sm">Badge</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Lencana penanda status akademik, jumlah notifikasi, dan label kategori vokasi dengan kontras terjamin.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">numeric</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Menampilkan jumlah pengumuman atau tugas baru pada ikon navigasi dan tab layanan.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-secondary text-on-secondary tabular-nums"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">status</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Lencana kapsul untuk status mahasiswa aktif, status pembayaran UKT, atau akreditasi program studi.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-status-success -->
+      <span
+        data-component-id="badge-status-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Aktif • Terverifikasi</span>
+      </span>
+
+      <!-- COMPONENT: badge-status-accent -->
+      <span
+        data-component-id="badge-status-accent"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kampus Vokasi Unggulan</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">dot</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Indikator titik kecil untuk menandai pembaruan langsung pada status layanan sistem.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-dot -->
+      <span
+        data-component-id="badge-dot"
+        data-component-type="badge"
+        data-component-variant="dot"
+        role="status"
+        aria-label="Sistem daring normal"
+        class="inline-block w-2.5 h-2.5 rounded-full bg-success"
+      >
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

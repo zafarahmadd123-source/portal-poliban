@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Portal Poliban — Sistem Desain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto bg-gradient-to-br from-canvas-start to-canvas-end text-on-surface font-body min-h-screen">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-primary mb-gutter-sm">Card</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Kartu mengambang bertekstur kaca buram (3D glassmorphism) untuk layanan kampus, ringkasan akademik, dan berita vokasi.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">elevated</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu kaca mengambang untuk menampilkan metrik akademik atau informasi ringkas tanpa tombol aksi di footer.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="p-gutter-lg rounded-lg bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-lg flex flex-col gap-gutter-sm"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Indeks Prestasi Kumulatif</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Semester Ganjil 2026/2027</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">school</span>
+        </header>
+        <div>
+          <p data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">3,84</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">action</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu kaca dengan baris tombol aksi eksplisit di bagian bawah untuk pengumuman atau program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="p-gutter-lg rounded-lg bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-lg flex flex-col justify-between gap-gutter-md"
+      >
+        <header>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">D4 Teknik Informatika</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jurusan Teknik Elektro • Akreditasi Baik Sekali</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kurikulum vokasi berbasis proyek industri, rekayasa perangkat lunak, dan komputasi awan.</p>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/50">
+          <button type="button" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Lihat Kurikulum</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">interactive</h2>
+    <p class="text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu layanan terpadu yang dapat diklik seluruh areanya sebagai pintu masuk aplikasi SSO Poliban.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#siakad"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="p-gutter-lg rounded-lg bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col gap-gutter-sm"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">SIAKAD Poliban</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sistem Informasi Akademik</p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </div>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pengisian KRS, transkrip nilai, jadwal perkuliahan, dan presensi mahasiswa.</p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="p-gutter-lg rounded-lg bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col gap-gutter-sm cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">E-Learning LMS</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pembelajaran Daring Terpadu</p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">laptop_chromebook</span>
+          </div>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Akses modul praktikum, pengumpulan tugas proyek, dan kuis perkuliahan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
