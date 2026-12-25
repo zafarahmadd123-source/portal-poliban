@@ -20,7 +20,7 @@
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
                 <span class="font-label text-label-lg">Semua Program Studi</span>
             </a>
-            <a href="{{ route('internships.index') }}" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary text-on-secondary shadow-md hover:opacity-95 transition-opacity duration-150">
+            <a href="{{ route('internships.index') }}" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary text-on-secondary shadow-md hover:bg-secondary-hover transition-colors duration-150">
                 <span class="font-label text-label-lg">Lowongan Magang</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
@@ -89,7 +89,7 @@
             <div class="p-gutter-lg rounded-lg bg-primary text-on-primary shadow-lg flex flex-col gap-gutter-sm">
                 <h3 class="font-headline text-title-lg">Siap magang?</h3>
                 <p class="font-body text-body-md text-primary-container">Jelajahi lowongan magang aktif dari mitra industri Poliban sesuai program studi Anda.</p>
-                <a href="{{ route('internships.index') }}" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm hover:opacity-95 transition-opacity duration-150">
+                <a href="{{ route('internships.index') }}" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm hover:bg-secondary-hover transition-colors duration-150">
                     Lihat Lowongan Magang
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>

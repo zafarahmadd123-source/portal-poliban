@@ -113,7 +113,7 @@
                 <h3 class="font-headline text-title-lg">Tertarik bergabung?</h3>
                 <p class="font-body text-body-md text-primary-container">Siapkan CV dan portofolio terbaik Anda, lalu ajukan lamaran sebelum batas pendaftaran.</p>
                 @if ($internship['status'] === 'aktif')
-                    <a href="{{ $internship['apply_url'] }}" target="_blank" rel="noopener noreferrer" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm hover:opacity-95 transition-opacity duration-150">
+                    <a href="{{ $internship['apply_url'] }}" target="_blank" rel="noopener noreferrer" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm hover:bg-secondary-hover transition-colors duration-150">
                         Lamar sekarang
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                     </a>

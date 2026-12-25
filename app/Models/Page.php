@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'slug', 'content', 'meta_title', 'meta_description', 'is_published'])]
+#[Fillable(['title', 'slug', 'content', 'image_path', 'meta_title', 'meta_description', 'is_published'])]
 class Page extends Model
 {
     /** @use HasFactory<PageFactory> */

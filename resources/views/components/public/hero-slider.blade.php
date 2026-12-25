@@ -33,7 +33,7 @@
                     <p class="font-body text-body-lg text-primary-container max-w-prose text-pretty">{{ $slide['description'] }}</p>
 
                     <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-                        <a href="{{ $slide['primary_button']['url'] }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary text-on-secondary shadow-md hover:opacity-95 transition-opacity duration-150">
+                        <a href="{{ $slide['primary_button']['url'] }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary text-on-secondary shadow-md hover:bg-secondary-hover transition-colors duration-150">
                             <span class="font-label text-label-lg">{{ $slide['primary_button']['label'] }}</span>
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                         </a>

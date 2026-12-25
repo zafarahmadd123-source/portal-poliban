@@ -29,9 +29,18 @@
 
     <section class="p-gutter-xl rounded-xl bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-4 flex flex-col items-center text-center gap-gutter-md">
-            <div class="w-24 h-24 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center border-4 border-surface-glass">
-                <span class="material-symbols-outlined text-display-md" aria-hidden="true">account_balance</span>
-            </div>
+            @if ($greeting['image'])
+                <img
+                    src="{{ $greeting['image'] }}"
+                    alt="{{ $greeting['image_alt'] }}"
+                    class="w-44 sm:w-56 aspect-[4/5] object-cover object-top rounded-2xl border-4 border-surface-glass shadow-lg bg-surface-container-low"
+                    loading="lazy"
+                >
+            @else
+                <div class="w-24 h-24 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center border-4 border-surface-glass">
+                    <span class="material-symbols-outlined text-display-md" aria-hidden="true">account_balance</span>
+                </div>
+            @endif
             <div>
                 <p class="font-headline text-title-lg text-primary">{{ $greeting['institution'] }}</p>
                 <p class="mt-0.5 font-label text-label-md text-on-surface-variant">{{ $greeting['signature'] }}</p>

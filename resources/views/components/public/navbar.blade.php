@@ -66,7 +66,7 @@
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
             </a>
         @endforeach
-        <a href="{{ route('internships.index') }}" @click="open = false" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm">
+        <a href="{{ route('internships.index') }}" @click="open = false" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm hover:bg-secondary-hover transition-colors duration-150">
             Lihat Lowongan Magang
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </a>

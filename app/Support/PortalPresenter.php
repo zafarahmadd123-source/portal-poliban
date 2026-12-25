@@ -197,6 +197,8 @@ class PortalPresenter
             'eyebrow' => 'Sambutan Pimpinan',
             'title' => $page?->title ?: 'Menyiapkan Tenaga Vokasi yang Adaptif terhadap Perubahan Industri',
             'paragraphs' => $page ? Text::lines($page->content) : [],
+            'image' => MediaStorage::url($page?->image_path),
+            'image_alt' => 'Foto Direktur Politeknik Negeri Banjarmasin',
             'signature' => 'Direktur Politeknik Negeri Banjarmasin',
             'institution' => 'Politeknik Negeri Banjarmasin',
         ];
