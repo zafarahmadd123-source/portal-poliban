@@ -27,6 +27,15 @@
     <div class="relative z-10 min-h-screen flex flex-col">
         <x-public.navbar />
 
+        @if (session('status'))
+            <div class="max-w-7xl w-full mx-auto px-page-margin pt-gutter-md">
+                <div class="p-gutter-md rounded-lg bg-success/10 border border-success/20 text-success font-body text-body-md flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                    {{ session('status') }}
+                </div>
+            </div>
+        @endif
+
         <main id="konten" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
             @yield('content')
         </main>

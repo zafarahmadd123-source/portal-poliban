@@ -35,6 +35,17 @@
             <a href="{{ route('news.index') }}" aria-label="Cari berita kampus" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-glass/80 backdrop-blur-xl border border-surface-glass text-primary shadow-sm hover:bg-surface-glass transition-colors duration-150">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
             </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-glass/85 backdrop-blur-xl border border-surface-glass text-primary shadow-sm hover:bg-surface-glass transition-colors duration-150">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                    <span class="font-label text-label-lg">Dashboard</span>
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-glass/85 backdrop-blur-xl border border-surface-glass text-primary shadow-sm hover:bg-surface-glass transition-colors duration-150">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                    <span class="font-label text-label-lg">Masuk</span>
+                </a>
+            @endauth
             <a href="{{ route('internships.index') }}" class="hidden md:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-hover transition-colors duration-150">
                 <span class="font-label text-label-lg">Lowongan Magang</span>
             </a>
@@ -59,5 +70,16 @@
             Lihat Lowongan Magang
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </a>
+        @auth
+            <a href="{{ route('admin.dashboard') }}" @click="open = false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                Dashboard Admin
+            </a>
+        @else
+            <a href="{{ route('login') }}" @click="open = false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                Masuk ke Portal
+            </a>
+        @endauth
     </div>
 </header>
