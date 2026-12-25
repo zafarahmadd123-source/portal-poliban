@@ -20,6 +20,20 @@
         @method('PUT')
 
         <x-admin.input name="title" label="Judul Sambutan" :value="$page->title" required />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <x-admin.input
+                name="director_name"
+                label="Nama Direktur"
+                :value="$page->director_name"
+                placeholder="Joni Riadi, SST., MT"
+            />
+            <x-admin.input
+                name="director_title"
+                label="Jabatan"
+                :value="$page->director_title"
+                placeholder="Direktur Politeknik Negeri Banjarmasin"
+            />
+        </div>
         <x-admin.image-input
             name="image"
             label="Foto Direktur"

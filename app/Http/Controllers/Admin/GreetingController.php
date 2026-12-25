@@ -37,6 +37,8 @@ class GreetingController extends Controller
 
         $data = [
             'title' => $request->validated('title'),
+            'director_name' => $request->validated('director_name'),
+            'director_title' => $request->validated('director_title'),
             'content' => $request->validated('content'),
             'is_published' => $request->boolean('is_published'),
         ];

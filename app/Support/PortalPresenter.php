@@ -199,7 +199,9 @@ class PortalPresenter
             'paragraphs' => $page ? Text::lines($page->content) : [],
             'image' => MediaStorage::url($page?->image_path),
             'image_alt' => 'Foto Direktur Politeknik Negeri Banjarmasin',
-            'signature' => 'Direktur Politeknik Negeri Banjarmasin',
+            'director_name' => $page?->director_name,
+            'director_title' => $page?->director_title,
+            'signature' => $page?->director_title ?: 'Direktur Politeknik Negeri Banjarmasin',
             'institution' => 'Politeknik Negeri Banjarmasin',
         ];
     }

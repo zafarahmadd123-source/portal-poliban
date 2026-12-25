@@ -7,7 +7,7 @@
     @focusin="stop()"
     @focusout="start()"
     aria-label="Sorotan utama Politeknik Negeri Banjarmasin"
-    class="relative"
+    class="relative w-full max-w-7xl mx-auto"
 >
     <div class="relative rounded-xl overflow-hidden shadow-xl grid">
         @foreach ($slides as $index => $slide)
@@ -72,8 +72,8 @@
     </div>
 
     @if (! empty($metrics))
-        <div class="relative z-20 max-w-6xl mx-auto -mt-6 px-gutter-md">
-            <div class="liquid-glass p-4 grid grid-cols-2 lg:grid-cols-4 gap-3" data-scroll-group>
+        <div class="relative z-20 w-full max-w-5xl mx-auto -mt-6 px-gutter-md">
+            <div class="liquid-glass bg-white/75 backdrop-blur-xl border border-white/80 rounded-xl shadow-xl p-4 grid grid-cols-2 lg:grid-cols-4 gap-3" data-scroll-group>
                 @foreach ($metrics as $metric)
                     <a href="{{ $metric['url'] ?? '#' }}" data-scroll-item class="rounded-2xl border border-white/50 bg-white/45 p-4 shadow-sm flex items-center gap-3 hover:bg-white/70 transition-colors duration-150">
                         <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">

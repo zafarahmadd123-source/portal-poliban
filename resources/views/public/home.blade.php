@@ -76,8 +76,8 @@
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
                     </span>
                     <div class="min-w-0">
-                        <p class="font-label text-label-lg text-primary">Joni Riadi, SST., MT</p>
-                        <p class="mt-0.5 font-label text-label-sm text-on-surface-variant">{{ $greeting['signature'] }}</p>
+                        <p class="font-label text-label-lg text-primary">{{ $greeting['director_name'] ?? 'Joni Riadi, SST., MT' }}</p>
+                        <p class="mt-0.5 font-label text-label-sm text-on-surface-variant">{{ $greeting['director_title'] ?? 'Direktur Politeknik Negeri Banjarmasin' }}</p>
                     </div>
                 </div>
             </div>
@@ -89,7 +89,7 @@
             @foreach ($greeting['paragraphs'] as $paragraph)
                 <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $paragraph }}</p>
             @endforeach
-            <p class="font-label text-label-lg text-primary pt-gutter-xs">{{ $greeting['signature'] }}</p>
+            <p class="font-label text-label-lg text-primary pt-gutter-xs">{{ $greeting['director_title'] ?? 'Direktur Politeknik Negeri Banjarmasin' }}</p>
         </div>
     </section>
 

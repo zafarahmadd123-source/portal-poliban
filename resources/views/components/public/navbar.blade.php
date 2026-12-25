@@ -6,12 +6,11 @@
         ['label' => 'Fasilitas', 'route' => 'facilities.index', 'active' => 'facilities.*'],
         ['label' => 'Berita', 'route' => 'news.index', 'active' => 'news.*'],
         ['label' => 'Mitra Industri', 'route' => 'partners.index', 'active' => 'partners.*'],
-        ['label' => 'Magang', 'route' => 'internships.index', 'active' => 'internships.*'],
     ];
 @endphp
 
-<header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-4 z-30 px-page-margin pt-4">
-    <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-gutter-md py-2.5 rounded-full bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-lg flex items-center justify-between gap-gutter-md">
+<header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-4 z-30 w-full px-page-margin pt-4">
+    <nav aria-label="Navigasi utama" class="w-full max-w-7xl mx-auto px-gutter-md py-2.5 rounded-full bg-surface-glass/75 backdrop-blur-xl border border-surface-glass shadow-lg flex items-center justify-between gap-gutter-md">
         <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <img src="{{ asset('images/poliban-logo.jpg') }}" alt="Logo Politeknik Negeri Banjarmasin" class="w-10 h-10 rounded-full object-contain bg-surface-glass p-0.5 shadow-sm">
             <span class="flex flex-col">
@@ -20,7 +19,7 @@
             </span>
         </a>
 
-        <div class="hidden xl:flex items-center gap-gutter-xs bg-surface-container-low/70 p-1 rounded-full border border-surface-glass/80">
+        <div class="hidden xl:flex items-center gap-1 bg-surface-container-low/70 p-1 rounded-full border border-surface-glass/80">
             @foreach ($links as $link)
                 @php $isActive = request()->routeIs($link['active']); @endphp
                 <a href="{{ route($link['route']) }}"
@@ -56,7 +55,7 @@
         </div>
     </nav>
 
-    <div id="menu-mobile" x-show="open" x-cloak x-transition.opacity.duration.200ms class="xl:hidden max-w-7xl mx-auto mt-gutter-sm p-gutter-md rounded-lg bg-surface-glass/90 backdrop-blur-xl border border-surface-glass shadow-xl flex flex-col gap-gutter-xs">
+    <div id="menu-mobile" x-show="open" x-cloak x-transition.opacity.duration.200ms class="xl:hidden w-full max-w-7xl mx-auto mt-gutter-sm p-gutter-md rounded-lg bg-surface-glass/90 backdrop-blur-xl border border-surface-glass shadow-xl flex flex-col gap-gutter-xs">
         @foreach ($links as $link)
             @php $isActive = request()->routeIs($link['active']); @endphp
             <a href="{{ route($link['route']) }}" @click="open = false"
